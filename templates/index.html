@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPSLS - Galactic Battle</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>ROCK PAPER SCISSORS LIZARD SPOCK</h1>
+            <div class="subtitle">Show your move to the camera</div>
+        </header>
+
+        <main class="main-layout">
+            <div class="game-section">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="snapshot" style="display:none;"></canvas>
+                    <div id="countdown-overlay" class="overlay hidden">
+                        <span id="countdown-text">3</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="start-btn" class="neon-btn">START BATTLE</button>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div id="results-area" class="results-area hidden">
+                    <div class="result-card user-card">
+                        <h2>YOU</h2>
+                        <div class="move-display" id="user-move">-</div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="result-card cpu-card">
+                        <h2>CPU</h2>
+                        <div class="move-display" id="cpu-move">-</div>
+                    </div>
+                </div>
+
+                <div id="outcome-message" class="outcome-message hidden">
+                    <h2 id="winner-text">YOU WIN!</h2>
+                    <p id="reason-text">Spock vaporizes Rock</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="rules-hint">Rules: Scissors > Paper > Rock > Lizard > Spock > Scissors...</div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+
+</html>
